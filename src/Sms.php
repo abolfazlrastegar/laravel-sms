@@ -2,6 +2,7 @@
 
 namespace Abolfazlrastegar\LaravelSms;
 
+use Abolfazlrastegar\LaravelSms\Drivers\Farazsms;
 use Abolfazlrastegar\LaravelSms\Drivers\Kavenegar;
 use Abolfazlrastegar\LaravelSms\Drivers\Melipayamak;
 use Abolfazlrastegar\LaravelSms\Drivers\Smsir;
@@ -26,6 +27,7 @@ class Sms
         'kavenegar' => Kavenegar::class,
         'smsir' => Smsir::class,
         'melipayamak' => Melipayamak::class,
+        'farazsms' => Farazsms::class,
     ];
 
     public function __construct($name_sms = '')

@@ -59,6 +59,7 @@ class SmsLogger
             config('sms.drivers.Smsir.key'),
             config('sms.drivers.Melipayamak.username'),
             config('sms.drivers.Melipayamak.password'),
+            config('sms.drivers.Farazsms.key'),
         ];
 
         foreach ($secrets as $secret) {
@@ -75,7 +76,12 @@ class SmsLogger
         $data = is_array($response) ? $response : [];
         $messageId = data_get($data, 'entries.0.messageid')
             ?: data_get($data, 'data.messageId')
-            ?: data_get($data, 'messageId');
+            ?: data_get($data, 'messageId')
+            ?: data_get($data, 'data.id');
+
+        if (!$messageId && isset($data['data']) && is_scalar($data['data'])) {
+            $messageId = $data['data'];
+        }
 
         $code = data_get($data, 'return.status')
             ?: data_get($data, 'status')
