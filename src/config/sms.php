@@ -25,5 +25,10 @@ return [
             'password' => env('MELIPAYAMAK_PASSWORD', ''),
             'from' => env('MELIPAYAMAK_FROM', ''),
         ],
+        'Farazsms' => [
+            'key' => env('FARAZSMS_API_KEY', ''),
+            'line_number' => env('FARAZSMS_LINE_NUMBER', ''),
+            'number_format' => env('FARAZSMS_NUMBER_FORMAT', 'english'),
+        ],
     ],
 ];

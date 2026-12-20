@@ -11,7 +11,7 @@
 [![PHP](https://img.shields.io/packagist/php-v/abolfazlrastegar/laravel-sms)](composer.json)
 [![Laravel](https://img.shields.io/badge/Laravel-8%20%E2%80%93%2013-FF2D20?logo=laravel&logoColor=white)](#requirements)
 
-A Laravel package with a common API for Kavenegar, SMS.ir and Melipayamak.
+A Laravel package with a common API for Kavenegar, SMS.ir, Melipayamak and Faraz SMS.
 
 ## Requirements
 
@@ -46,6 +46,9 @@ SMSIR_API_KEY=
 MELIPAYAMAK_USERNAME=
 MELIPAYAMAK_PASSWORD=
 MELIPAYAMAK_FROM=
+FARAZSMS_API_KEY=
+FARAZSMS_LINE_NUMBER=
+FARAZSMS_NUMBER_FORMAT=english
 ```
 
 Sending mode is controlled explicitly with `SMS_MODE`. The default is `sync`, so installing the package does not change the application's existing behavior. No application-level Job class is required.
@@ -95,6 +98,16 @@ Sms::make('smsir')
     ->sendMessages();
 ```
 
+Faraz SMS pattern/OTP send:
+
+```php
+Sms::make('farazsms')
+    ->mobile('09123456789')
+    ->template('PATTERN_CODE')
+    ->params(['var1' => '123456'])
+    ->sendVerifyCode();
+```
+
 Group send requires matching recipient/message counts. Kavenegar additionally requires a sender array with the same number of entries.
 
 ```php
@@ -112,6 +125,7 @@ Voice calls are supported by Kavenegar only. Unsupported driver capabilities thr
 - Kavenegar uses its GET API with query parameters; Laravel encodes values safely.
 - SMS.ir uses the `X-API-KEY` header and JSON request bodies.
 - Melipayamak uses its REST SendSMS and BaseServiceNumber endpoints. For verification, pass the text template in `params(['text' => '...'])` and the provider body ID as `template()`.
+- Faraz SMS uses the official `https://api.iranpayamak.com` web service with the case-sensitive `Api-Key` header. Simple SMS is sent to `POST /ws/v1/sms/simple`, pattern/OTP SMS to `POST /ws/v1/sms/pattern`, and per-recipient group SMS to `POST /ws/v1/sms/peer-to-peer`. Pass `line_number` in config or `params()`, `number_format` as `english` or `persian`, and pattern variables as `params()` (or `params(['attributes' => [...]])`). Use the pattern UID from the Faraz SMS panel as `template()`.
 - Queue workers retry failed jobs according to the configured attempt count. Be aware that retrying after a provider timeout can produce duplicate SMS messages.
 - A successful API response means the provider accepted the request; it does not prove delivery to the handset.
 

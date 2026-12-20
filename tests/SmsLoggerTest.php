@@ -46,6 +46,24 @@ class SmsLoggerTest extends TestCase
         $this->assertStringNotContainsString('secret', json_encode($row));
     }
 
+    public function test_logger_redacts_farazsms_api_key_from_error_messages()
+    {
+        config(['sms.drivers.Farazsms.key' => 'faraz-secret-key']);
+
+        $this->assertSame(
+            'request failed for [REDACTED]',
+            SmsLogger::sanitizeError('request failed for faraz-secret-key')
+        );
+    }
+
+    public function test_logger_reads_farazsms_send_request_id()
+    {
+        $this->assertSame(
+            ['provider_message_id' => '101', 'response_code' => 'success'],
+            SmsLogger::response(['status' => 'success', 'data' => ['id' => 101], 'message' => ''])
+        );
+    }
+
     public function test_logger_can_be_disabled()
     {
         config(['sms.logging.enabled' => false]);
